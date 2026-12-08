@@ -87,7 +87,7 @@
       background-size: cover;
       background-position: center 15%;
       background-repeat: no-repeat;
-      filter: contrast(1.06) brightness(0.72);
+      filter: none;
       transform: scale(1.04);
       will-change: transform;
     }
@@ -97,9 +97,7 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(7, 7, 9, 0.25) 0%, rgba(7, 7, 9, 0.78) 72%, rgba(7, 7, 9, 0.94) 100%),
-        linear-gradient(to bottom, rgba(7, 7, 9, 0.55) 0%, rgba(7, 7, 9, 0.42) 35%, rgba(7, 7, 9, 0.86) 100%);
+      background: transparent;
     }
 
     .ambient-orb {
@@ -2493,6 +2491,30 @@
         });
       });
     })();
+  </script>
+
+  <!-- Motion (motion.dev) Global Script & Physics-Based Spring/Scroll Interactions -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+  <script>
+    if (typeof Motion !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const { animate, scroll, hover, press } = Motion;
+      const springHover = { type: 'spring', stiffness: 420, damping: 24 };
+      const springPress = { type: 'spring', stiffness: 520, damping: 28 };
+
+      // Scroll-linked ambient orb glow
+      scroll(animate('.ambient-orb', { opacity: [0.5, 1] }));
+
+      // Spring hover + press on pills, tags, and utility buttons
+      hover('.terminal-cmd-btn, .copy-btn, .lang-chip, .skill-tag, .project-tag, .social-pill', (el) => {
+        animate(el, { scale: 1.05, y: -2 }, springHover);
+        return () => animate(el, { scale: 1, y: 0 }, springHover);
+      });
+
+      press('.terminal-cmd-btn, .copy-btn, .lang-chip, .social-pill, .btn, .nav-cta, .scroll-to-top', (el) => {
+        animate(el, { scale: 0.95 }, springPress);
+        return () => animate(el, { scale: 1 }, springPress);
+      });
+    }
   </script>
 </body>
 </html>
